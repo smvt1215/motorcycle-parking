@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - run: python3 -m unittest discover -s tool -p 'test_*.py'
-      - uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199
+      - uses: ruby/setup-ruby@dded702b094698505298fa97dd589e6cd7f0db38
         with:
           ruby-version: '3.3'
           bundler-cache: true
@@ -179,7 +179,7 @@ jobs:
       - id: changes
         working-directory: .
         run: python3 tool/ci_changes.py admin_react >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.changes.outputs.run == 'true'
         with:
           node-version: 24
@@ -228,7 +228,7 @@ jobs:
       - id: changes
         working-directory: .
         run: python3 tool/ci_changes.py public_web >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.changes.outputs.run == 'true'
         with:
           node-version: 24
